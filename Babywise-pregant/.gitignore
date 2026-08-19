@@ -1,0 +1,155 @@
+# OSX
+#
+.DS_Store
+
+# Xcode
+#
+build/
+Pods/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata
+*.xccheckout
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+project.xcworkspace
+**/.xcode.env.local
+
+# Android/IntelliJ
+#
+build/
+.idea
+.gradle
+local.properties
+*.iml
+
+*.hprof
+.cxx/
+*.keystore
+!debug.keystore
+
+# node.js
+#
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# BUCK
+buck-out/
+\.buckd/
+
+
+
+# fastlane
+#
+# It is recommended to not store the screenshots in the git repo. Instead, use fastlane to re-generate the
+# screenshots whenever they are needed.
+# For more information about the recommended setup visit:
+# https://docs.fastlane.tools/best-practices/source-control/
+
+# fastlane/report.xml
+# fastlane/Preview.html
+# fastlane/screenshots
+
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/screenshots
+**/fastlane/test_output
+
+# Bundle artifact
+*.jsbundle
+
+# Ruby / CocoaPods
+**/Pods/
+/vendor/bundle/
+ 
+# Temporary files created by Metro to check the health of the file watcher
+.metro-health-check*
+ 
+# testing
+/coverage
+ 
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+ios/BabyWise.xcworkspace/contents.xcworkspacedata
+ios/BabyWise.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+ios/BabyWise.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+# yarn.lock
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_ic_profile_picture.png
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_ic_trash.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_ic_profile_picture.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_ic_trash.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_ic_profile_picture.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_ic_trash.png
+ios/main.jsbundle
+ios/main.jsbundle
+*.jsbundle
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_ic_call_fiinish.png
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_ic_mute_black.png
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_ic_mute_black_copy.png
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_ic_revert_white.png
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_img_heart_crying.png
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_img_heart_happy.png
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_img_heart_sleep.png
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_img_heart_smile.png
+android/app/src/main/res/drawable-mdpi/src_assets_imgs_img_heart_wink.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_ic_call_fiinish.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_ic_mute_black.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_ic_mute_black_copy.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_ic_revert_white.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_img_heart_crying.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_img_heart_happy.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_img_heart_sleep.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_img_heart_smile.png
+android/app/src/main/res/drawable-xhdpi/src_assets_imgs_img_heart_wink.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_ic_call_fiinish.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_ic_mute_black.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_ic_mute_black_copy.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_ic_revert_white.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_img_heart_crying.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_img_heart_happy.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_img_heart_sleep.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_img_heart_smile.png
+android/app/src/main/res/drawable-xxhdpi/src_assets_imgs_img_heart_wink.png
+ios/assets/src/assets/imgs/ic_call_fiinish.png
+ios/assets/src/assets/imgs/ic_call_fiinish@2x.png
+ios/assets/src/assets/imgs/ic_call_fiinish@3x.png
+ios/assets/src/assets/imgs/ic_mute_black.png
+ios/assets/src/assets/imgs/ic_mute_black@2x.png
+ios/assets/src/assets/imgs/ic_mute_black@3x.png
+ios/assets/src/assets/imgs/ic_mute_black_copy.png
+ios/assets/src/assets/imgs/ic_mute_black_copy@2x.png
+ios/assets/src/assets/imgs/ic_mute_black_copy@3x.png
+ios/assets/src/assets/imgs/ic_revert_white.png
+ios/assets/src/assets/imgs/ic_revert_white@2x.png
+ios/assets/src/assets/imgs/ic_revert_white@3x.png
+ios/assets/src/assets/imgs/img_heart_crying.png
+ios/assets/src/assets/imgs/img_heart_crying@2x.png
+ios/assets/src/assets/imgs/img_heart_crying@3x.png
+ios/assets/src/assets/imgs/img_heart_happy.png
+ios/assets/src/assets/imgs/img_heart_happy@2x.png
+ios/assets/src/assets/imgs/img_heart_happy@3x.png
+ios/assets/src/assets/imgs/img_heart_sleep.png
+ios/assets/src/assets/imgs/img_heart_sleep@2x.png
+ios/assets/src/assets/imgs/img_heart_sleep@3x.png
+ios/assets/src/assets/imgs/img_heart_smile.png
+ios/assets/src/assets/imgs/img_heart_smile@2x.png
+ios/assets/src/assets/imgs/img_heart_smile@3x.png
+ios/assets/src/assets/imgs/img_heart_wink.png
+ios/assets/src/assets/imgs/img_heart_wink@2x.png
+ios/assets/src/assets/imgs/img_heart_wink@3x.png

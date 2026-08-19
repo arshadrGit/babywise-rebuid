@@ -1,0 +1,134 @@
+<mat-tab-group>
+  <mat-tab label="Rabatkoder">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+      <!-- Code Column -->
+      <ng-container matColumnDef="code">
+        <th mat-header-cell *matHeaderCellDef>Kode</th>
+        <td mat-cell *matCellDef="let gc">{{ gc.code }}</td>
+      </ng-container>
+
+      <!-- Video Token amount Column -->
+      <ng-container matColumnDef="videoTokenAmount">
+        <th mat-header-cell *matHeaderCellDef>Antal video tokens</th>
+        <td mat-cell *matCellDef="let gc">{{ gc.videoTokenAmount }}</td>
+      </ng-container>
+
+      <!-- Chat token amount Column -->
+      <ng-container matColumnDef="chatTokenAmount">
+        <th mat-header-cell *matHeaderCellDef>Antal chat tokens</th>
+        <td mat-cell *matCellDef="let gc">{{ gc.chatTokenAmount }}</td>
+      </ng-container>
+
+      <!-- Position Column -->
+      <ng-container matColumnDef="usages">
+        <th mat-header-cell *matHeaderCellDef>Anvendelser [brugte] (max)</th>
+        <td mat-cell *matCellDef="let gc">{{ displayUsages(gc) }}</td>
+      </ng-container>
+
+      <!-- Token expiration Column -->
+      <ng-container matColumnDef="tokenExpiration">
+        <th mat-header-cell *matHeaderCellDef>Token Udløb</th>
+        <td mat-cell *matCellDef="let gc">
+          {{ displayExipration(gc.tokenExpiration) }}
+        </td>
+      </ng-container>
+
+      <!-- Giftcode expiration Column -->
+      <ng-container matColumnDef="codeExpiration">
+        <th mat-header-cell *matHeaderCellDef>Udløbsdato</th>
+        <td mat-cell *matCellDef="let gc">
+          {{ displayExipration(gc.codeExpiration) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="creationDate">
+        <th mat-header-cell *matHeaderCellDef>Oprettelsedato</th>
+        <td mat-cell *matCellDef="let gc">{{ gc.creationDate }}</td>
+      </ng-container>
+
+      <!-- Details Column -->
+      <ng-container matColumnDef="details">
+        <th mat-header-cell *matHeaderCellDef>Detaljer</th>
+        <td mat-cell *matCellDef="let gc">
+          <button mat-raised-button color="primary" (click)="showDetails(gc)">
+            Se Detajler
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </mat-tab>
+  <mat-tab label="Indløs">
+    <mat-card class="container">
+      <h1>Rabat kode</h1>
+      <form [formGroup]="giftcodeForm" (ngSubmit)="useGiftCode()">
+        <mat-form-field #giftCode class="example-full-width">
+          <mat-label>Rabat kode</mat-label>
+          <input
+            matInput
+            placeholder="Eks. babywise10"
+            formControlName="giftcode"
+          />
+        </mat-form-field>
+        <br />
+        <button mat-raised-button color="primary">Tilføj Video token</button>
+      </form>
+
+      <h1>Validere Rabat kode</h1>
+      <form [formGroup]="validateGiftcodeForm" (ngSubmit)="validate()">
+        <mat-form-field #giftCode class="example-full-width">
+          <mat-label>Rabat kode</mat-label>
+          <input
+            matInput
+            placeholder="Eks. babywise10"
+            formControlName="giftcode"
+          />
+        </mat-form-field>
+        <br />
+        <button mat-raised-button color="accent">Check giftcode</button>
+      </form>
+
+      <h1>Generere kode email</h1>
+      <form [formGroup]="generateGiftcodeForm" (ngSubmit)="generate()">
+        <mat-form-field #giftCode class="example-full-width">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            placeholder="Eks. test@babywise.dk"
+            formControlName="email"
+          />
+        </mat-form-field>
+        <br />
+        <mat-form-field #giftCode class="example-full-width">
+          <mat-label>Fulde navn</mat-label>
+          <input
+            matInput
+            placeholder="Eks. Jens Peter"
+            formControlName="name"
+          />
+        </mat-form-field>
+        <br />
+        <mat-form-field>
+          <mat-label>Kode</mat-label>
+          <input matInput formControlName="code" />
+        </mat-form-field>
+        <br />
+        <mat-form-field>
+          <mat-select formControlName="months">
+            <ng-container *ngFor="let product of products">
+              <mat-option [value]="product.id"
+                >{{ product.tokenExpiration.amount }}
+                {{ product.tokenExpiration.unit }}</mat-option
+              >
+            </ng-container>
+          </mat-select>
+        </mat-form-field>
+        <br />
+        <button mat-raised-button color="accent">Generere email</button>
+      </form>
+    </mat-card>
+  </mat-tab>
+</mat-tab-group>

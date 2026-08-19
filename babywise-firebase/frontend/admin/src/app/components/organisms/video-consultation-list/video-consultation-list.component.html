@@ -1,0 +1,102 @@
+<mat-form-field>
+  <input
+    matInput
+    (keyup)="applyFilter($event.target.value)"
+    placeholder="Filter"
+  />
+</mat-form-field>
+
+<div class="mat-elevation-z8">
+  <table mat-table [dataSource]="dataSource" matSort>
+    <!-- Checkbox Column -->
+    <ng-container matColumnDef="select">
+      <th mat-header-cell *matHeaderCellDef>
+        <mat-checkbox
+          (change)="$event ? masterToggle() : null"
+          [checked]="selection.hasValue() && isAllSelected()"
+          [indeterminate]="selection.hasValue() && !isAllSelected()"
+          [aria-label]="checkboxLabel()"
+        >
+        </mat-checkbox>
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox
+          (click)="$event.stopPropagation()"
+          (change)="$event ? selection.toggle(row) : null"
+          [checked]="selection.isSelected(row)"
+          [aria-label]="checkboxLabel(row)"
+        >
+        </mat-checkbox>
+      </td>
+    </ng-container>
+
+    <!-- ID -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+      <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+    </ng-container>
+
+    <!-- Health care professional name Column -->
+    <ng-container matColumnDef="hcpName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Afsender Navn</th>
+      <td mat-cell *matCellDef="let row">{{ row.midwifeName }}</td>
+    </ng-container>
+
+    <!-- Health care professional Email Column -->
+    <ng-container matColumnDef="hcpEmail">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Afsender Email</th>
+      <td mat-cell *matCellDef="let row">{{ row.midwifeEmail }}</td>
+    </ng-container>
+
+    <!-- Health care professional ID Column -->
+    <ng-container matColumnDef="hcpId">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Afsender ID</th>
+      <td mat-cell *matCellDef="let row">{{ row.midwifeId }}</td>
+    </ng-container>
+
+    <!-- Patient name Column -->
+    <ng-container matColumnDef="patientName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Modtager Navn</th>
+      <td mat-cell *matCellDef="let row">{{ row.patientName }}</td>
+    </ng-container>
+
+    <!-- Patient email Column -->
+    <ng-container matColumnDef="patientEmail">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Modtager Email</th>
+      <td mat-cell *matCellDef="let row">{{ row.pregnantEmail }}</td>
+    </ng-container>
+
+    <!-- Patient ID Column -->
+    <ng-container matColumnDef="patientId">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Modtager ID</th>
+      <td mat-cell *matCellDef="let row">{{ row.pregnantId }}</td>
+    </ng-container>    
+
+    <!-- Start time Column -->
+    <ng-container matColumnDef="startTime">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Start</th>
+      <td mat-cell *matCellDef="let row">{{ convertTimestamp(row.startTime) }}</td>
+    </ng-container>    
+
+    <!-- End time Column -->
+    <ng-container matColumnDef="endTime">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Slut</th>
+      <td mat-cell *matCellDef="let row">{{ convertTimestamp(row.endTime) }}</td>
+    </ng-container>
+
+    <!-- Details Column -->
+    <ng-container matColumnDef="delete">
+      <th mat-header-cell *matHeaderCellDef>Slet</th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-icon-button color="warn" aria-label="Delete consultation" (click)="deleteConsultation(row)" [disabled]="!row.id">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[10, 25, 100]"></mat-paginator>
+</div>

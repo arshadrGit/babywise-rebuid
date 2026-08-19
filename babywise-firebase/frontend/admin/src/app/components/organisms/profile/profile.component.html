@@ -1,0 +1,81 @@
+<mat-tab-group>
+  <mat-tab label="Profile">
+    <div class="wrapper">
+      <div class="image-container">
+        <div class="image-background"></div>
+        <img [src]="profileImageUrl" />
+      </div>
+      <div class="details-container">
+        <h3>{{ user.name }} {{ user.surname }}</h3>
+        <i>{{ user.id }}</i>
+        <p>
+          <strong>{{ user.email }}</strong>
+        </p>
+        <mat-chip-list aria-label="User type">
+          <mat-chip [color]="user.isMidwife ? 'accent' : 'primary'" selected>
+            {{ user.isMidwife ? covertSpecializationIdToName(user.specId) : "Bruger" }}
+          </mat-chip>
+        </mat-chip-list>
+        <mat-slide-toggle *ngIf="user.isMidwife" color="primary" [checked]="user.status === 'Online'"
+          (click)="toggleOnlineStatus()">
+          {{ user.status }}
+        </mat-slide-toggle>
+        <p>{{ user.description }}</p>
+      </div>
+      <div class="footer">
+        <button mat-raised-button color="warn" (click)="deleteUser()">
+          Slet profil
+        </button>
+        <button mat-raised-button color="accent" (click)="makeAdmin()">
+          Admin
+        </button>
+        <button mat-raised-button color="primary" (click)="onNoClick()">
+          Luk vindue
+        </button>
+      </div>
+    </div>
+  </mat-tab>
+  <mat-tab *ngIf="!user.isMidwife && user.subscription" label="Subscription">
+    <div>
+      <mat-chip-list aria-label="Subscription status">
+        <mat-chip [color]="subscriptionStatusColor(user)" selected>
+          {{ subscriptionStatus(user) }}
+        </mat-chip>
+      </mat-chip-list>      
+      Udløbsdato: {{ user.subscription.expiration_date_ms | date }}
+      <pre>
+        {{ user.subscription | json }}
+      </pre>
+      <button mat-raised-button color="primary" (click)="updateSubscriptionData()">
+        Check subscription
+      </button>
+    </div>
+  </mat-tab>
+  <mat-tab *ngIf="!user.isMidwife" label="Tokens">
+    <button mat-raised-button color="primary" (click)="addVideoToken()">
+      Tilføj video token
+    </button>
+    <button mat-raised-button color="accent" (click)="addChatToken()">
+      Tilføj chat token
+    </button>
+    <button mat-raised-button color="accent" (click)="consoleLogAvailableTokens()">
+      Available Tokens
+    </button>
+    <bby-token-list [uid]="user.id"></bby-token-list>
+  </mat-tab>  
+  <mat-tab *ngIf="!user.isMidwife" label="Send Chat">
+    <form class="example-form">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Title</mat-label>
+        <input matInput [(ngModel)]="chatTitle" required [disabled]="chatDisabled || chatLoading">
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="full-width" >
+        <mat-label>Message</mat-label>
+        <textarea matInput [(ngModel)]="chatMessage" required [disabled]="chatDisabled || chatLoading"></textarea>
+      </mat-form-field>
+      <button mat-raised-button color="accent" (click)="sendChat()" [disabled]="chatDisabled || chatLoading">
+        Send chat <mat-icon *ngIf="chatLoading"><mat-spinner diameter="20"></mat-spinner></mat-icon>  
+      </button>
+    </form>
+  </mat-tab>
+</mat-tab-group>

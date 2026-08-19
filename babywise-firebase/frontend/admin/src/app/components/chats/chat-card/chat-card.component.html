@@ -1,0 +1,47 @@
+<div class="page-wrap">
+  <div class="meta-container">
+    <h1>{{ chatDetails.title }}</h1>
+    <div style="display: none">{{ chatDetails | json }}</div>
+  </div>
+  <div class="message-container">
+    <div class="message" *ngFor="let message of chatMessages">
+      <i *ngIf="!isSameUsersMessage(message.sid)"
+        >{{ getUsername(message.sid) }}
+      </i>
+      <p
+        *ngIf="message.txt && !message.img"
+        id="{{ message.id }}"
+        class="message-text"
+        [ngClass]="{ 'message-hcp': isUserHcP(message.sid) }"
+      >
+        {{ message.txt }}
+      </p>
+      <img *ngIf="message.img && !message.txt" [src]="message.img" />
+      <div style="display: none">{{ message | json }}</div>
+    </div>
+  </div>
+  <div class="form-container">
+    <form>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Message</mat-label>
+        <textarea
+          matInput
+          [(ngModel)]="message"
+          required
+          [disabled]="chatDisabled || chatLoading"
+        ></textarea>
+      </mat-form-field>
+      <button
+        mat-raised-button
+        color="accent"
+        (click)="sendChat()"
+        [disabled]="chatDisabled || chatLoading"
+      >
+        Send chat
+        <mat-icon *ngIf="chatLoading"
+          ><mat-spinner diameter="20"></mat-spinner
+        ></mat-icon>
+      </button>
+    </form>
+  </div>
+</div>

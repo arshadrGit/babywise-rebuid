@@ -1,0 +1,85 @@
+{
+  "project_info": {
+    "project_number": "97672146628",
+    "firebase_url": "https://babywise-80aad.firebaseio.com",
+    "project_id": "babywise-80aad",
+    "storage_bucket": "babywise-80aad.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:97672146628:android:10d49fa33fddd9b8",
+        "android_client_info": {
+          "package_name": "com.babywise.pregant"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "97672146628-gvkhijrqa9k3c1kb93e3falbvicgrg7t.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBo-IocsYz2vEj1zq8-cCMEJAupA2CqRZ4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "97672146628-gvkhijrqa9k3c1kb93e3falbvicgrg7t.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "97672146628-shbiu1n7vp2cpld4r15nqm2dptu39l2o.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.riseapps.BabyWise",
+                "app_store_id": "962194608"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:97672146628:android:74e7323004c9e238d9a391",
+        "android_client_info": {
+          "package_name": "com.babywise.pregnant.android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "97672146628-gvkhijrqa9k3c1kb93e3falbvicgrg7t.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBo-IocsYz2vEj1zq8-cCMEJAupA2CqRZ4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "97672146628-gvkhijrqa9k3c1kb93e3falbvicgrg7t.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "97672146628-shbiu1n7vp2cpld4r15nqm2dptu39l2o.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.riseapps.BabyWise",
+                "app_store_id": "962194608"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

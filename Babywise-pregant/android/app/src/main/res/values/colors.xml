@@ -1,0 +1,5 @@
+<resources>
+    <color name="colorPrimary">#f3f0d4</color>
+    <color name="colorPrimaryDark">@android:color/black</color>
+    <color name="colorAccent">#630F08</color>
+</resources>

@@ -1,0 +1,46 @@
+.wrapper {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+button {
+  margin-right: 5px;
+
+  &:last-child {
+    margin-right: 0px;
+  }
+}
+
+.image-container {
+  background-color: white;
+  position: relative;
+  margin-bottom: 100px;
+
+  & .image-background {
+    top: 0;
+    left: 0;
+    right: 0;
+    background-image: linear-gradient(#ffc371, #ff5f6d);
+    height: 150px;
+  }
+
+  & img {
+    position: absolute;
+    top: 50px;
+    left: calc(50% - 100px);
+    border-radius: 100px;
+    border: solid 4px white;
+    width: 200px;
+    height: 200px;
+    background-color: #cccccc;
+    box-sizing: border-box;
+    object-fit: cover;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+.mat-progress-spinner circle,
+.mat-spinner circle {
+  stroke: #3fb53f;
+}

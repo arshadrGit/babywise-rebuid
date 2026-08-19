@@ -1,0 +1,48 @@
+<mat-sidenav-container class="container">
+    <mat-sidenav #sidenav mode="side" [(opened)]="opened">
+        <ul>
+            <li>
+                <a mat-raised-button color="primary" [routerLink]="['/dashboard/users']">
+                    Brugere
+                </a>
+            </li>
+            <li>
+                <a mat-raised-button color="primary" [routerLink]="['/dashboard/chats']">
+                    Chats
+                </a>      
+            </li>
+            <li>
+                <a mat-raised-button color="primary" [routerLink]="['/dashboard/specialization']">
+                    Faggrupper
+                </a>      
+            </li>
+            <li>
+                <a mat-raised-button color="primary" [routerLink]="['/dashboard/consultations']">
+                    Konsultationer
+                </a> 
+            </li>
+            <li>
+                <a mat-raised-button color="primary" [routerLink]="['/dashboard/giftcodes']">
+                    Rabatkoder
+                </a> 
+            </li>
+            <li>
+                <a mat-raised-button color="primary" [routerLink]="['/dashboard/videos']">
+                    Videoer
+                </a> 
+            </li>
+            <li>
+                <a mat-raised-button color="accent" [routerLink]="['/dashboard/metrics']">
+                    Metrics
+                </a> 
+            </li>
+        </ul> 
+        <button mat-raised-button color="warn" (click)="signOut()">Log ud</button>            
+    </mat-sidenav>
+    <mat-sidenav-content class="content">
+        <mat-slide-toggle class="toggle" color="primary"  (click)="sidenav.toggle()" [checked]="opened">
+          {{ opened ? "luk" : "åben" }} sidemenu
+          </mat-slide-toggle>
+        <router-outlet></router-outlet>
+    </mat-sidenav-content>
+</mat-sidenav-container>

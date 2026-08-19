@@ -1,0 +1,118 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+# react-native-iap (NitroIap) requires iOS 15.0; RN 0.74's min_ios_version_supported is 13.4
+min_ios = '15.0'
+platform :ios, min_ios
+prepare_react_native_project!
+
+# linkage = ENV['USE_FRAMEWORKS']
+# if linkage != nil
+#   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+#   use_frameworks! :linkage => linkage.to_sym
+# end
+use_frameworks! :linkage => :static
+$RNFirebaseAsStaticFramework = true
+
+target 'BabyWise' do
+  config = use_native_modules!
+  pod 'FirebaseCore', :modular_headers => true
+  pod 'Firebase', :modular_headers => true
+  pod 'FirebaseCoreInternal', :modular_headers => true
+  pod 'FirebaseCoreExtension', :modular_headers => true
+  pod 'leveldb-library', :modular_headers => true
+  pod 'FirebaseABTesting', :modular_headers => true
+  pod 'FirebaseAppCheckInterop', :modular_headers => true
+  pod 'FirebaseAuthInterop', :modular_headers => true
+  pod 'FirebaseMessagingInterop', :modular_headers => true
+  pod 'FirebaseInstallations', :modular_headers => true
+  pod 'GoogleUtilities', :modular_headers => true
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  target 'BabyWiseTests' do
+    inherit! :complete
+    # Pods for testing
+  end
+
+  post_install do |installer|
+    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+    # Raise any pod still defaulting to a lower target (RN 0.74 pods default to 13.4)
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if current.nil? || Gem::Version.new(current) < Gem::Version.new(min_ios)
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios
+        end
+      end
+    end
+
+    # With `use_frameworks!`, pods such as React-jsi are built as framework
+    # modules, so their headers are compiled standalone during module
+    # verification. RCT-Folly has no generated folly-config.h and relies on
+    # FOLLY_NO_CONFIG being defined; without it those module builds fail with
+    # "'folly/folly-config.h' file not found", which then cascades into
+    # "could not build module 'jsi' / 'NitroModules' / 'NitroIap'".
+    # CocoaPods only applies the folly flags to pods that depend on RCT-Folly
+    # directly, so propagate them to every pod target.
+    # NOTE: this rewrites the generated .xcconfig files rather than mutating
+    # target.build_settings, because CocoaPods regenerates those xcconfigs from
+    # the podspecs after post_install runs, discarding build-setting changes.
+    folly_defines = %w[
+      FOLLY_NO_CONFIG
+      FOLLY_MOBILE=1
+      FOLLY_USE_LIBCPP=1
+      FOLLY_CFG_NO_COROUTINES=1
+      FOLLY_HAVE_CLOCK_GETTIME=1
+    ]
+    folly_flags = folly_defines.map { |d| "-D#{d}" }.join(' ')
+
+    Dir.glob(File.join(installer.sandbox.target_support_files_root, '**', '*.xcconfig')).each do |path|
+      lines = File.readlines(path)
+      changed = false
+
+      %w[GCC_PREPROCESSOR_DEFINITIONS OTHER_CPLUSPLUSFLAGS].each do |key|
+        addition = key == 'GCC_PREPROCESSOR_DEFINITIONS' ? folly_defines.join(' ') : folly_flags
+        idx = lines.index { |l| l.start_with?("#{key} = ") }
+        if idx
+          next if lines[idx].include?('FOLLY_NO_CONFIG')
+          lines[idx] = lines[idx].chomp + " #{addition}\n"
+        else
+          lines << "#{key} = $(inherited) #{addition}\n"
+        end
+        changed = true
+      end
+
+      File.write(path, lines.join) if changed
+    end
+     # Remove Bitcode from TwilioVideo.framework
+     bitcode_strip_path = `xcrun --find bitcode_strip`.chop!
+     def strip_bitcode_from_framework(bitcode_strip_path, framework_relative_path)
+       framework_path = File.join(Dir.pwd, framework_relative_path)
+       command = "#{bitcode_strip_path} #{framework_path} -r -o #{framework_path}"
+       puts "Stripping bitcode: #{command}"
+       system(command)
+     end
+     framework_paths = [
+       "Pods/TwilioVideo/TwilioVideo.xcframework/ios-arm64_armv7/TwilioVideo.framework/TwilioVideo",
+     ]
+ 
+     framework_paths.each do |framework_relative_path|
+       strip_bitcode_from_framework(bitcode_strip_path, framework_relative_path)
+     end
+  end
+end

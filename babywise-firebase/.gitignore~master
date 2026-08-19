@@ -1,0 +1,12 @@
+## Compiled JavaScript files
+**/*.js
+**/*.js.map
+
+# build files
+public/
+
+# Typescript v1 declaration files
+typings/
+
+# node modules
+node_modules/

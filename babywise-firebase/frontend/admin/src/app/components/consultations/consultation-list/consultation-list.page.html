@@ -1,0 +1,47 @@
+<mat-tab-group>
+  <mat-tab label="Konsultationer">
+    <video-consultation-list
+      [consultations]="consultations"
+    ></video-consultation-list
+  ></mat-tab>
+  <mat-tab label="Statistik">
+    <mat-form-field appearance="fill">
+      <mat-label>År</mat-label>
+      <mat-select
+        [(value)]="selectedYearOption"
+        (selectionChange)="yearChange($event.value)"
+      >
+        <mat-option *ngFor="let year of years" [value]="year.value">
+          {{ year.viewValue }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <bby-line-chart
+      [title]="'Konsultationer per måned'"
+      [labels]="monthsLabels"
+      [data]="midwifeByMonths"
+    ></bby-line-chart
+  ></mat-tab>
+  <mat-tab label="Graf over dage">
+    <bby-pie-chart [title]="'Konsultations dage'" [data]="days"></bby-pie-chart>
+    <bby-bar-chart [title]="'Konsultations dage'" [data]="days"></bby-bar-chart>
+  </mat-tab>
+  <mat-tab label="Graf over tider">
+    <bby-pie-chart
+      [title]="'Konsultations tidpunkter'"
+      [data]="hours"
+    ></bby-pie-chart>
+    <bby-bar-chart
+      [title]="'Konsultations tidpunkter'"
+      [data]="hours"
+    ></bby-bar-chart>
+  </mat-tab>
+  <mat-tab label="Data">
+    <bby-data-table
+      [title]="'Konsultation statistik'"
+      [displayedRowHeaders]="rowHeaders"
+      [displayedColumnHeaders]="columnHeaders"
+      [data]="consultationMatrix"
+    ></bby-data-table>
+  </mat-tab>
+</mat-tab-group>

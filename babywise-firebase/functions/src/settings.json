@@ -1,0 +1,8 @@
+{
+    "functions": {
+        "region": "us-central1",
+        "altRegion": "europe-west1",
+        "disableTriggers": false,
+    },
+    "APP_SECRET": "6YibEcKizV0lsriHu9C51G61Hoj5cjKF"
+}

@@ -1,0 +1,17 @@
+
+<div class="wrapper">
+    <form>        
+        <mat-form-field class="full-width">
+            <input matInput [(ngModel)]="data.title_da" name="title">
+        </mat-form-field>
+        <mat-form-field class="full-width">
+            <input matInput [(ngModel)]="data.header_da" name="header">
+        </mat-form-field>                
+        <mat-slide-toggle color="primary" [checked]="data.is_enable">
+          Aktiv
+        </mat-slide-toggle>
+        <mat-form-field>
+            <textarea matInput [(ngModel)]="data.description_da" name="description"></textarea>
+        </mat-form-field>
+    </form>
+</div>

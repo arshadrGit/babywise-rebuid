@@ -1,0 +1,55 @@
+<mat-form-field>
+    <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+</mat-form-field>
+
+<div class="mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource" matSort>
+
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+            <td mat-cell *matCellDef="let row"> {{row.id}} </td>
+        </ng-container>
+
+        <!-- consumed_datetime Column -->
+        <ng-container matColumnDef="consumed_datetime">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Consumed </th>
+            <td mat-cell *matCellDef="let row"> {{ row.consumed_datetime | date }} </td>
+        </ng-container>
+
+        <!-- create_datetime Column -->
+        <ng-container matColumnDef="create_datetime">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Creation </th>
+            <td mat-cell *matCellDef="let row"> {{ row.create_datetime | date }} </td>
+        </ng-container>
+
+        <!-- expiration_datetime Column -->
+        <ng-container matColumnDef="expiration_datetime">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Expiration </th>
+            <td mat-cell *matCellDef="let row"> {{ row.expiration_datetime | date }} </td>
+        </ng-container>
+
+        <!-- subscription_type Column -->
+        <ng-container matColumnDef="subscription_type">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Subscription Type </th>
+            <td mat-cell *matCellDef="let row"> {{row.subscription_type}} </td>
+        </ng-container>
+
+        <!-- User type column -->
+        <ng-container matColumnDef="tokenType">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Token Type </th>
+            <td mat-cell *matCellDef="let row">
+                <mat-chip-list aria-label="Token type">
+                    <mat-chip [color]="row.tokenType === 1 ? 'primary' : 'accent'" selected>
+                        <mat-icon aria-hidden="false" aria-label="Token Type">{{ row.tokenType === 1 ? 'videocam' : 'chat_bubble' }}</mat-icon></mat-chip>
+                </mat-chip-list>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+        </tr>
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[10, 25, 100]"></mat-paginator>
+</div>

@@ -1,0 +1,137 @@
+<form [formGroup]="checkoutForm" (ngSubmit)="onSubmit(checkoutForm.value)">
+  <pre *ngIf="data?.id">{{ data.id }}</pre>
+  <button mat-button color="primary" *ngIf="!data?.id">Ny</button>
+  <div class="row-container" class="full-width">
+    <mat-form-field appearance="fill">
+      <mat-label>Nummer</mat-label>
+      <input matInput #input formControlName="number" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Titel</mat-label>
+      <input matInput id="title" type="text" formControlName="title" />
+      <button
+        mat-button
+        *ngIf="checkoutForm.value.title"
+        matSuffix
+        mat-icon-button
+        aria-label="Clear"
+        (click)="clearTitle()"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+
+  <img class="image" [src]="thumbnailUrl" />
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Thumbnail image url</mat-label>
+    <input matInput type="text" formControlName="thumbnailImageUrl" />
+  </mat-form-field>
+  <bby-file-upload [folderPath]="thumbnailFolderPath" (fileUrl)="fileUrlUpdate('thumbnailImageUrl', $event)"></bby-file-upload>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Video Url</mat-label>
+    <input matInput type="text" formControlName="videoUrl" />
+  </mat-form-field>
+  <bby-file-upload [folderPath]="videoFolderPath" (fileUrl)="fileUrlUpdate('videoUrl', $event)"></bby-file-upload>
+
+  <div>
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-chip-list
+        #chipList
+        aria-label="Kategorier"
+        *ngIf="checkoutForm?.value?.categories"
+      >
+        <mat-chip
+          *ngFor="let category of checkoutForm.value.categories"
+          [selectable]="selectable"
+          [removable]="removable"
+          (removed)="remove(category)"
+          color="primary"
+          selected
+        >
+          {{ category }}
+          <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
+        </mat-chip>
+        <input
+          placeholder="Ny kategori..."
+          #categoriesInput
+          [formControl]="categoriesCtrl"
+          [matAutocomplete]="auto"
+          [matChipInputFor]="chipList"
+          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          (matChipInputTokenEnd)="add($event)"
+        />
+      </mat-chip-list>
+      <mat-autocomplete
+        #auto="matAutocomplete"
+        (optionSelected)="selected($event)"
+      >
+        <mat-option
+          *ngFor="let category of filteredCategories | async"
+          [value]="category"
+        >
+          {{ category }}
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Minimum alder</mat-label>
+    <input
+      matInput
+      type="number"
+      min="0"
+      [max]="checkoutForm.value.maxMonthAge"
+      formControlName="minMonthAge"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Maximum alder</mat-label>
+    <input
+      matInput
+      type="number"
+      [min]="checkoutForm.value.minMonthAge"
+      max="12"
+      formControlName="maxMonthAge"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Beskrivelse</mat-label>
+    <textarea
+      matInput
+      placeholder="Beskrivelse"
+      formControlName="description"
+      rows="5"
+    ></textarea>
+  </mat-form-field>
+
+  <div class="button-row">
+    <button
+      mat-raised-button
+      class="button"
+      color="primary"
+      type="submit"
+      [disabled]="!checkoutForm.valid || !checkoutForm.dirty || disableForm"
+    >
+      Gem
+    </button>
+    <button
+      mat-raised-button
+      class="button"
+      color="warn"
+      (click)="delete()"
+      [disabled]="!data?.id"
+    >
+      Slet
+    </button>
+    <button mat-raised-button class="button" color="accent" (click)="close()">
+      Luk vindue
+    </button>
+  </div>
+</form>

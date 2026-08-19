@@ -1,0 +1,32 @@
+<p>giftcode-card works!</p>
+<pre>
+    {{ data | json }}
+</pre>
+
+<mat-form-field>
+  <mat-label>Kode</mat-label>
+  <input matInput [(value)]="data.code" />
+</mat-form-field>
+
+<mat-form-field>
+  <mat-label>Antal chat tokens</mat-label>
+  <input matInput [(value)]="data.chatTokenAmount" />
+</mat-form-field>
+
+<mat-form-field>
+  <mat-label>Antal video tokens</mat-label>
+  <input matInput [(value)]="data.videoTokenAmount" />
+</mat-form-field>
+
+<mat-form-field>
+    <mat-label>Token udløb</mat-label>
+    <input matInput [(value)]="data.tokenExpiration.amount" />
+</mat-form-field>
+
+<mat-form-field>
+  <mat-select [(value)]="data.tokenExpiration.unit">
+    <mat-option value="days">Dag(e)</mat-option>
+    <mat-option value="weeks">Uge(r)</mat-option>
+    <mat-option value="months">Måned(er)</mat-option>
+  </mat-select>
+</mat-form-field>

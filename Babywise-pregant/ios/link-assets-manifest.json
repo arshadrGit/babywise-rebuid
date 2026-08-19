@@ -1,0 +1,33 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/getFontByPlatform.ts",
+      "sha1": "b47ee90e0827ab4e1afb5403ed685ae9c74c37d7"
+    },
+    {
+      "path": "src/assets/fonts/jellee_roman.otf",
+      "sha1": "0808cd5c690bdc7ca703e2e0feb2f4b6573eb713"
+    },
+    {
+      "path": "src/assets/fonts/quicksand_bold.otf",
+      "sha1": "ccfc43aa80b53cf2df22f9dca0bc5174f3ee8c27"
+    },
+    {
+      "path": "src/assets/fonts/quicksand_regular.otf",
+      "sha1": "cd44de2b69b723902d81f2a53613b7e94adda1ec"
+    },
+    {
+      "path": "src/assets/fonts/roboto_bold.ttf",
+      "sha1": "d313ab2c45756bf4e972647f5b2ad691ad250990"
+    },
+    {
+      "path": "src/assets/fonts/roboto_medium.ttf",
+      "sha1": "01d4ccbdf1ba0a8e14497521686e1246f8dc57c4"
+    },
+    {
+      "path": "src/assets/fonts/roboto_regular.ttf",
+      "sha1": "a18dcbf99c8d2325c2fbf22a64e8cc28a0cf4d3b"
+    }
+  ]
+}

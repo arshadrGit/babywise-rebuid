@@ -1,0 +1,57 @@
+.message .message-text {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  padding: 5px;
+  margin: 10px 20px 5px 0;
+}
+
+.message p,
+i,
+h1 {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.message p {
+  font-size: 14px;
+  margin: 2px;
+  font-weight: 400;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.message i {
+  font-size: 12px;
+  color: #cccccc;
+  display: block;
+  margin-top: 10px;
+  margin-top: 5px;
+}
+
+.message .message-text.message-hcp {
+  margin: 0 20px 5px 5px;
+  background-color: #4e77ff;
+  color: white;
+}
+
+.full-width {
+  width: 100%;
+}
+.mat-progress-spinner circle,
+.mat-spinner circle {
+  stroke: #3fb53f;
+}
+
+.page-wrap {
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  margin-bottom: 10px;
+}
+
+.message-container {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.form-container {
+  margin-top: 1rem;
+}

@@ -1,0 +1,100 @@
+<mat-form-field>
+  <input
+    matInput
+    (keyup)="applyFilter($event.target.value)"
+    placeholder="Filter"
+  />
+</mat-form-field>
+
+<div class="mat-elevation-z8">
+  <table mat-table [dataSource]="dataSource" matSort>
+    <!-- Checkbox Column -->
+    <ng-container matColumnDef="select">
+      <th mat-header-cell *matHeaderCellDef>
+        <mat-checkbox
+          (change)="$event ? masterToggle() : null"
+          [checked]="selection.hasValue() && isAllSelected()"
+          [indeterminate]="selection.hasValue() && !isAllSelected()"
+          [aria-label]="checkboxLabel()"
+        >
+        </mat-checkbox>
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox
+          (click)="$event.stopPropagation()"
+          (change)="$event ? selection.toggle(row) : null"
+          [checked]="selection.isSelected(row)"
+          [aria-label]="checkboxLabel(row)"
+        >
+        </mat-checkbox>
+      </td>
+    </ng-container>
+
+    <!-- ID Column -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+      <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+    </ng-container>
+
+    <!-- Date Column -->
+    <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Start dato</th>
+        <td mat-cell *matCellDef="let row">{{ getDate(row.msg.ct) }}</td>
+      </ng-container>
+
+    <!-- title Column -->
+    <ng-container matColumnDef="title">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Titel</th>
+      <td mat-cell *matCellDef="let row">{{ row.title }}</td>
+    </ng-container>    
+
+    <!-- Sender Column -->
+    <ng-container matColumnDef="sender">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Afsender</th>
+      <td mat-cell *matCellDef="let row">{{ getUserName(row.uid) }}</td>
+    </ng-container>
+
+    <!-- Sender Column -->
+    <ng-container matColumnDef="responder">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Responder</th>
+        <td mat-cell *matCellDef="let row">{{ getResponder(row.mid) }}</td>
+      </ng-container>
+
+    <!-- Status column -->
+    <ng-container matColumnDef="active">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Aktiv</th>
+      <td mat-cell *matCellDef="let row">
+        <mat-slide-toggle
+          color="primary"
+          [checked]="row.is_active"
+        >
+          {{ row.is_active }}
+        </mat-slide-toggle>
+      </td>
+    </ng-container>
+
+    <!-- Details Column -->
+    <ng-container matColumnDef="details">
+      <th mat-header-cell *matHeaderCellDef>Detaljer</th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-raised-button color="primary" (click)="showDetails(row)">
+          Se chat
+        </button>
+      </td>
+    </ng-container>
+    
+    <ng-container matColumnDef="delete">
+      <th mat-header-cell *matHeaderCellDef>Handlinger</th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-icon-button color="warn" aria-label="Slet chat" (click)="deleteChatHistory(row.id)" [disabled]="!row.id">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[10, 25, 50]"></mat-paginator>
+</div>
